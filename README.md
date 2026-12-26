@@ -2,6 +2,27 @@
 
 A Flutter expense-tracking application with Supabase integration.
 
+## Portfolio highlights
+
+- Authentication workflows using Supabase.
+- Transaction creation, editing, deletion and user-filtered queries.
+- Dashboard, budgeting and chart screens.
+- Flutter source organized into separate screens; light/dark theme handling.
+
+## Source map
+
+| Area | Source |
+| --- | --- |
+| App initialization | [main.dart](lib/main.dart) |
+| Authentication | [Login.dart](lib/Login.dart), [Signup.dart](lib/Signup.dart) |
+| Dashboard | [Home.dart](lib/Home.dart) |
+| Transactions | [transaction.dart](lib/transaction.dart), [add_transaction.dart](lib/add_transaction.dart) |
+| Budgets and charts | [budget.dart](lib/budget.dart), [chart.dart](lib/chart.dart) |
+
+## Database access checklist
+
+The source filters transaction requests by the signed-in user's ID. Client-side filtering alone does not enforce authorization. Review the separate [Row Level Security example](docs/rls-example.sql) in a disposable Supabase project, and verify that two distinct test accounts cannot select, insert, update or delete each other's records. Existing policies must be audited before any deployment.
+
 ## Current project structure
 
 The Flutter source is under `lib/`. The codebase includes screens and flows for:
