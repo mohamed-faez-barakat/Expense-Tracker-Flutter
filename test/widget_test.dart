@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:project/main.dart';
 import 'package:project/Login.dart';
+import 'package:project/Signup.dart';
 Future<void> capture(WidgetTester tester, GlobalKey key, String name) async {
   final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
@@ -32,6 +33,12 @@ void main() {
     expect(find.text('Welcome Back'), findsOneWidget);
     expect(find.byType(TextField), findsNWidgets(2));
     await capture(tester, key, 'expense-login.png');
+    expect(tester.takeException(), isNull);
+    await tester.ensureVisible(find.text('Sign Up'));
+    await tester.tap(find.text('Sign Up'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Signup), findsOneWidget);
+    await capture(tester, key, 'expense-signup.png');
     expect(tester.takeException(), isNull);
   });
 }

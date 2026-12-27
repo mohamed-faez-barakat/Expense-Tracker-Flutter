@@ -339,10 +339,9 @@ class _LoginState extends State<Login> {
               // SIGN UP
               // =========================
 
-              Row(
-                mainAxisAlignment:
-                MainAxisAlignment.center,
-
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
 
                   const Text(
