@@ -80,7 +80,7 @@ return;
 
 final amount = double.tryParse(amountText);
 
-if (amount == null || amount <= 0) {
+if (amount == null || !amount.isFinite || amount <= 0) {
 ScaffoldMessenger.of(context).showSnackBar(
 const SnackBar(
 content: Text("Please enter a valid amount"),

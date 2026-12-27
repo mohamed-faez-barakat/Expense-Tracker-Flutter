@@ -138,7 +138,7 @@ final amount = double.tryParse(
 budgetController.text.trim(),
 );
 
-if (amount == null || amount <= 0) {
+if (amount == null || !amount.isFinite || amount <= 0) {
 ScaffoldMessenger.of(context).showSnackBar(
 const SnackBar(
 content: Text(
@@ -187,7 +187,8 @@ await Supabase.instance.client
     .update({
 'amount': amount,
 })
-    .eq('id', existing['id']);
+    .eq('id', existing['id'])
+    .eq('user_id', user.id);
 }
 
 if (!mounted) return;

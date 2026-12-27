@@ -73,3 +73,7 @@ The Supabase publishable key is intended for client-side use, but database acces
 ## Repository notes
 
 Generated Flutter build output and local tool caches should not be committed. The existing `.gitignore` excludes the main generated directories.
+
+## Owner isolation migration
+
+The migration in `supabase/migrations/202612270001_owner_isolation.sql` applies restrictive owner checks to transactions and budgets. Apply only in a disposable staging project after reviewing existing schema, grants and policies; it has not been deployed to or tested against a live Supabase instance. Create two fictional users with at least one transaction and budget each, then execute `psql -v user_a=UUID -v user_b=UUID -f supabase/tests/owner-isolation.sql` as an administrator in staging to verify cross-user reads, updates, deletes and reassignment. Repeat with the IDs reversed. Do not use real records or production credentials.
