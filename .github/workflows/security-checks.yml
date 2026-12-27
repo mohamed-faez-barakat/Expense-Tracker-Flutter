@@ -1,0 +1,53 @@
+name: Expense Tracker isolated checks
+on:
+  push:
+    branches: ['security/portfolio-hardening', 'main']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  rls-isolation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: expense_fixture
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd="pg_isready -U postgres -d expense_fixture"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGPASSWORD: fixture-only
+      PGDATABASE: expense_fixture
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Test actual PostgreSQL RLS
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/tests/fixture-schema.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/202612270001_owner_isolation.sql
+          psql -v ON_ERROR_STOP=1 -v user_a=00000000-0000-4000-8000-000000000001 -v user_b=00000000-0000-4000-8000-000000000002 -f supabase/tests/owner-isolation.sql
+          psql -v ON_ERROR_STOP=1 -v user_a=00000000-0000-4000-8000-000000000002 -v user_b=00000000-0000-4000-8000-000000000001 -f supabase/tests/owner-isolation.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/tests/fixture-inserts.sql
+  flutter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install official Flutter SDK
+        run: |
+          git clone --depth 1 --branch stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get
+      - run: flutter test
+      - run: flutter build web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expense-real-screenshots
+          path: test-screenshots/*.png
+          if-no-files-found: error

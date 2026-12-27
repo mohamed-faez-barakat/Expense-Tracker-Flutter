@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'nav.dart';
-import 'signup.dart';
+import 'Signup.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -339,10 +339,9 @@ class _LoginState extends State<Login> {
               // SIGN UP
               // =========================
 
-              Row(
-                mainAxisAlignment:
-                MainAxisAlignment.center,
-
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
 
                   const Text(

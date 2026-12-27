@@ -321,10 +321,9 @@ class _SignupState extends State<Signup> {
               // LOGIN
               // ==============================
 
-              Row(
-                mainAxisAlignment:
-                MainAxisAlignment.center,
-
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   const Text(
                     "Already have an account? ",

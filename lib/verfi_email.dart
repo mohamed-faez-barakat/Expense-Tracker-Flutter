@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'login.dart';
+import 'Login.dart';
 
 class VerifyEmail extends StatelessWidget {
 const VerifyEmail({super.key});
