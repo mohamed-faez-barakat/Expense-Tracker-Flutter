@@ -11,7 +11,7 @@ A Flutter expense-tracking application with Supabase integration.
 
 ## Screenshots
 
-Actual Flutter widget renders (390 × 844 logical pixels), captured during the passing [GitHub Actions run](https://github.com/mohamed-faez-barakat/Expense-Tracker-Flutter/actions/runs/52124606353). No real account or personal data is shown.
+Actual Flutter widget renders from the proposed hardening branch (390 × 844 logical pixels), captured during the passing [GitHub Actions run](https://github.com/mohamed-faez-barakat/Expense-Tracker-Flutter/actions/runs/52124606353). No real account or personal data is shown.
 
 | Welcome | Login | Sign up |
 | --- | --- | --- |
