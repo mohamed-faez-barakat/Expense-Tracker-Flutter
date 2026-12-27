@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'amount_validation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AddTransaction extends StatefulWidget {
@@ -78,9 +79,9 @@ content: Text("Please enter the amount"),
 return;
 }
 
-final amount = double.tryParse(amountText);
+final amount = parsePositiveAmount(amountText);
 
-if (amount == null || !amount.isFinite || amount <= 0) {
+if (amount == null) {
 ScaffoldMessenger.of(context).showSnackBar(
 const SnackBar(
 content: Text("Please enter a valid amount"),

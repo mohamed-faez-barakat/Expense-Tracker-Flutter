@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'nav.dart';
-import 'signup.dart';
+import 'Signup.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});

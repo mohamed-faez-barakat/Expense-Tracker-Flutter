@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'budget.dart';
 import 'chart.dart';
 import 'currencies.dart';
-import 'home.dart';
+import 'Home.dart';
 import 'setings.dart';
 
 class MainNavigation extends StatefulWidget {
