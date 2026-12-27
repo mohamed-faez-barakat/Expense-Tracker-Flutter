@@ -9,6 +9,14 @@ A Flutter expense-tracking application with Supabase integration.
 - Dashboard, budgeting and chart screens.
 - Flutter source organized into separate screens; light/dark theme handling.
 
+## Screenshots
+
+Actual Flutter widget renders (390 × 844 logical pixels), captured during the passing [GitHub Actions run](https://github.com/mohamed-faez-barakat/Expense-Tracker-Flutter/actions/runs/52124606353). No real account or personal data is shown.
+
+| Welcome | Login | Sign up |
+| --- | --- | --- |
+| <img src="screenshots/expense-welcome.png" width="220" alt="Welcome screen"> | <img src="screenshots/expense-login.png" width="220" alt="Login screen"> | <img src="screenshots/expense-signup.png" width="220" alt="Signup screen"> |
+
 ## Source map
 
 | Area | Source |
